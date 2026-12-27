@@ -21,12 +21,12 @@ curl -s -o /dev/null -w '%{http_code}\n' https://creatorbe.github.io/games/be-ma
 
 ## Cara manual (kalau workflow gagal)
 
-Butuh kunci privat deploy (`work/secrets/pages_deploy_mathkids` di workspace creatorbe) dan
+Butuh kunci privat deploy (`work/secrets/pages_deploy_be_mathr` di workspace creatorbe) dan
 known_hosts GitHub:
 
 ```bash
 install -m 700 -d ~/.ssh
-(umask 077 && tr -d '\r' < <workspace>/work/secrets/pages_deploy_mathkids > ~/.ssh/deploy)
+(umask 077 && tr -d '\r' < <workspace>/work/secrets/pages_deploy_be_mathr > ~/.ssh/deploy)
 gh api meta --jq '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
 export GIT_SSH_COMMAND="ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes"
 git clone -q --depth 1 --branch gh-pages git@github.com:creatorbe/games.git out
