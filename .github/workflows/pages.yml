@@ -39,6 +39,7 @@ jobs:
         shell: bash
         env:
           PAGES_DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           test -n "$PAGES_DEPLOY_KEY" || { echo "::error::PAGES_DEPLOY_KEY is not set"; exit 1; }
           install -m 700 -d ~/.ssh
