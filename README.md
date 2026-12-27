@@ -1,0 +1,67 @@
+# Math Kids
+
+A maths game for young learners, by [Hasan B](https://github.com/CreatorB). Play online at
+[creatorbe.github.io/games/math-kids](https://creatorbe.github.io/games/math-kids/).
+
+Two languages, no account, no download, works on a phone.
+
+| Language | Play |
+|---|---|
+| Indonesian | [creatorbe.github.io/games/math-kids](https://creatorbe.github.io/games/math-kids/) |
+| English | [creatorbe.github.io/games/math-kids](https://creatorbe.github.io/games/math-kids/?lang=en) |
+
+## What it does
+
+- **Number range**: pick the smallest and largest number, for example 1 to 10.
+- **Operations**: addition, subtraction, multiplication, division, each one can be switched
+  on or off.
+- **One question per number**: a range of 1 to 10 gives 10 questions per operation, so all
+  four operations give 40 questions.
+- **Shuffle**: shuffle the questions of a single operation, or mix every operation
+  together.
+- **Two ways to answer**: multiple choice with four options, or type the number on a
+  large on-screen keypad.
+- **Two feedback modes**: show the answer after every question, or only at the end.
+- **Timer**: optional elapsed timer, never a countdown.
+- **Answer check**: correct answers get a sound and a burst of confetti, wrong answers show
+  the right answer. The final screen shows the score, the accuracy, the time, and a review
+  of every question.
+
+## Rules for young learners
+
+- Division always divides exactly, so no answer is ever a fraction.
+- Subtraction never goes below zero.
+- The divisor is never zero.
+- Wrong multiple-choice options are close to the right one, not random, so guessing is
+  harder than thinking.
+
+## Contributing
+
+Contributions in either language are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+the short version. A good first task is adding a language, a theme, or a new kind of
+question.
+
+## Structure
+
+| Path | Contents |
+|---|---|
+| `site/index.html` | The page, one file for every screen |
+| `site/css/style.css` | Styles, mobile first |
+| `site/js/generator.js` | Question generator and answer options |
+| `site/js/app.js` | Screens, quiz flow, sound, confetti |
+| `site/i18n/en.json`, `site/i18n/id.json` | Interface text |
+| `tests/` | Tests for the question generator |
+| `scripts/serve.js` | Small local server for development |
+
+## Running it locally
+
+```bash
+npm test          # run the generator tests
+npm run serve     # http://127.0.0.1:8123/
+```
+
+There is no build step. The files in `site/` are the website.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

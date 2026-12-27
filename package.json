@@ -1,0 +1,11 @@
+{
+  "name": "math-kids",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Game matematika untuk anak kecil, dua bahasa, tanpa build step.",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node scripts/serve.js"
+  }
+}
