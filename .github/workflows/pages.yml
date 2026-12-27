@@ -53,5 +53,9 @@ jobs:
           cp -r site/. out/math-kids/
           cd out
           git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Publish math-kids ${GITHUB_SHA::7}"
-          git push origin gh-pages
+          if git diff --cached --quiet; then
+            echo "no site changes to publish"
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Publish math-kids ${GITHUB_SHA::7}"
+            git push origin gh-pages
+          fi

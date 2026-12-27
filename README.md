@@ -22,7 +22,12 @@ Two languages, no account, no download, works on a phone.
 - **Two ways to answer**: multiple choice with four options, or type the number on a
   large on-screen keypad.
 - **Two feedback modes**: show the answer after every question, or only at the end.
-- **Timer**: optional elapsed timer, never a countdown.
+- **Three timer modes**: no timer, a countdown of 1, 2, 3 or 5 minutes that ends the quiz
+  by itself, or a timer that counts up.
+- **Share**: send the score and the settings to a friend. On a phone the system share sheet
+  opens, on a desktop the link is copied to the clipboard.
+- **Theme**: light, dark, or follow the system. Dark shows a night sky with stars, light
+  shows a day sky with clouds.
 - **Answer check**: correct answers get a sound and a burst of confetti, wrong answers show
   the right answer. The final screen shows the score, the accuracy, the time, and a review
   of every question.
@@ -46,11 +51,12 @@ question.
 | Path | Contents |
 |---|---|
 | `site/index.html` | The page, one file for every screen |
-| `site/css/style.css` | Styles, mobile first |
+| `site/css/style.css` | Styles, mobile first, light and dark theme |
 | `site/js/generator.js` | Question generator and answer options |
-| `site/js/app.js` | Screens, quiz flow, sound, confetti |
+| `site/js/share.js` | Settings and score encoded in the share link |
+| `site/js/app.js` | Screens, quiz flow, timer, theme, sound, confetti |
 | `site/i18n/en.json`, `site/i18n/id.json` | Interface text |
-| `tests/` | Tests for the question generator |
+| `tests/` | Tests for the question generator and the share link |
 | `scripts/serve.js` | Small local server for development |
 
 ## Running it locally

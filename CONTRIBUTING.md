@@ -10,7 +10,9 @@ npm test
 ```
 
 The tests cover the question generator: exact division, no negative subtraction, no zero
-divisor, the number of questions, shuffling, and the answer options.
+divisor, the number of questions, shuffling, and the answer options. They also cover the
+share link: settings survive a round trip, broken parameters fall back to the defaults,
+and missing parameters use the defaults.
 
 ## Run it locally
 
