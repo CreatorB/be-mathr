@@ -3,7 +3,8 @@
 A maths game for young learners, by [Hasan B](https://github.com/CreatorB). Play online at
 [creatorbe.github.io/games/be-mathr](https://creatorbe.github.io/games/be-mathr/).
 
-Two languages, no account, no download, works on a phone.
+Two languages, no account, no download, works on a phone. It can also be installed to the
+home screen and keeps playing without internet.
 
 | Language | Play |
 |---|---|
@@ -31,6 +32,8 @@ Two languages, no account, no download, works on a phone.
 - **Answer check**: correct answers get a sound and a burst of confetti, wrong answers show
   the right answer. The final screen shows the score, the accuracy, the time, and a review
   of every question.
+- **Installable**: add it to the home screen as an app. The core files are stored on the
+  device, so the quiz still works without internet.
 
 ## Rules for young learners
 
@@ -56,7 +59,10 @@ question.
 | `site/js/share.js` | Settings and score encoded in the share link |
 | `site/js/app.js` | Screens, quiz flow, timer, theme, sound, confetti |
 | `site/i18n/en.json`, `site/i18n/id.json` | Interface text |
-| `tests/` | Tests for the question generator and the share link |
+| `site/manifest.webmanifest` | App manifest, so the game can be installed |
+| `site/sw.js` | Service worker, so the game keeps working offline |
+| `site/icons/` | App icons in PNG |
+| `tests/` | Tests for the question generator, the share link, and the PWA files |
 | `scripts/serve.js` | Small local server for development |
 
 ## Running it locally
