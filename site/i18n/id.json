@@ -1,5 +1,5 @@
 {
-  "title": "Math Kids",
+  "title": "Be Mathr",
   "tagline": "Belajar angka sambil bermain",
   "sound": "Suara",
   "setup": {
@@ -54,8 +54,8 @@
   },
   "share": {
     "button": "Bagikan",
-    "title": "Math Kids",
-    "text": "Saya menjawab {correct} dari {total} di Math Kids",
+    "title": "Be Mathr",
+    "text": "Saya menjawab {correct} dari {total} di Be Mathr",
     "copied": "Tautan disalin",
     "manual": "Salin tautan secara manual",
     "linkLabel": "Tautan berbagi",

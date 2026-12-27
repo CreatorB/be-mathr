@@ -1,5 +1,5 @@
 {
-  "title": "Math Kids",
+  "title": "Be Mathr",
   "tagline": "Learn numbers with fun",
   "sound": "Sound",
   "setup": {
@@ -54,8 +54,8 @@
   },
   "share": {
     "button": "Share",
-    "title": "Math Kids",
-    "text": "I scored {correct} / {total} in Math Kids",
+    "title": "Be Mathr",
+    "text": "I scored {correct} / {total} in Be Mathr",
     "copied": "Link copied",
     "manual": "Copy the link manually",
     "linkLabel": "Share link",

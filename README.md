@@ -1,14 +1,14 @@
-# Math Kids
+# Be Mathr
 
 A maths game for young learners, by [Hasan B](https://github.com/CreatorB). Play online at
-[creatorbe.github.io/games/math-kids](https://creatorbe.github.io/games/math-kids/).
+[creatorbe.github.io/games/be-mathr](https://creatorbe.github.io/games/be-mathr/).
 
 Two languages, no account, no download, works on a phone.
 
 | Language | Play |
 |---|---|
-| Indonesian | [creatorbe.github.io/games/math-kids](https://creatorbe.github.io/games/math-kids/) |
-| English | [creatorbe.github.io/games/math-kids](https://creatorbe.github.io/games/math-kids/?lang=en) |
+| Indonesian | [creatorbe.github.io/games/be-mathr](https://creatorbe.github.io/games/be-mathr/) |
+| English | [creatorbe.github.io/games/be-mathr](https://creatorbe.github.io/games/be-mathr/?lang=en) |
 
 ## What it does
 

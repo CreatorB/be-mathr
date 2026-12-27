@@ -29,5 +29,5 @@ createServer(async (request, response) => {
     response.end("404");
   }
 }).listen(8123, () => {
-  console.log("math-kids: http://127.0.0.1:8123/");
+  console.log("be-mathr: http://127.0.0.1:8123/");
 });

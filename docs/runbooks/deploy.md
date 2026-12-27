@@ -1,8 +1,8 @@
-# Runbook: deploy Math Kids ke GitHub Pages
+# Runbook: deploy Be Mathr ke GitHub Pages
 
-Halaman statis. Sumber di repo `CreatorB/math-kids` branch `main`, tujuan di repo
-organisasi `creatorbe/games` branch `gh-pages` folder `math-kids/`. Alamat:
-`https://creatorbe.github.io/games/math-kids/`, hub di `https://creatorbe.github.io/games/`.
+Halaman statis. Sumber di repo `CreatorB/be-mathr` branch `main`, tujuan di repo
+organisasi `creatorbe/games` branch `gh-pages` folder `be-mathr/`. Alamat:
+`https://creatorbe.github.io/games/be-mathr/`, hub di `https://creatorbe.github.io/games/`.
 
 ## Cara biasa (workflow otomatis)
 
@@ -10,13 +10,13 @@ Setiap push ke `main` menjalankan `.github/workflows/pages.yml`:
 
 1. Job `test` menjalankan `node --test`. Job publish hanya jalan kalau tes hijau.
 2. Job `publish` mengkloning `creatorbe/games` branch `gh-pages` lewat kunci deploy,
-   menyalin `site/` ke `math-kids/`, lalu mendorong dengan identitas bot.
+   menyalin `site/` ke `be-mathr/`, lalu mendorong dengan identitas bot.
 
 Cek hasil:
 
 ```bash
-gh run list --repo CreatorB/math-kids --limit 3
-curl -s -o /dev/null -w '%{http_code}\n' https://creatorbe.github.io/games/math-kids/
+gh run list --repo CreatorB/be-mathr --limit 3
+curl -s -o /dev/null -w '%{http_code}\n' https://creatorbe.github.io/games/be-mathr/
 ```
 
 ## Cara manual (kalau workflow gagal)
@@ -30,12 +30,12 @@ install -m 700 -d ~/.ssh
 gh api meta --jq '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
 export GIT_SSH_COMMAND="ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes"
 git clone -q --depth 1 --branch gh-pages git@github.com:creatorbe/games.git out
-rm -rf out/math-kids
-mkdir -p out/math-kids
-cp -r site/. out/math-kids/
+rm -rf out/be-mathr
+mkdir -p out/be-mathr
+cp -r site/. out/be-mathr/
 cd out
 git add -A
-git -c user.name="CreatorB" -c user.email="creatorb45@gmail.com" commit -m "Publish math-kids manual"
+git -c user.name="CreatorB" -c user.email="creatorb45@gmail.com" commit -m "Publish be-mathr manual"
 git push origin gh-pages
 ```
 

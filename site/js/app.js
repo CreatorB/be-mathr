@@ -16,7 +16,7 @@ import {
 const store = {
   get(key, fallback) {
     try {
-      const raw = localStorage.getItem("math-kids." + key);
+      const raw = localStorage.getItem("be-mathr." + key);
       return raw === null ? fallback : JSON.parse(raw);
     } catch {
       return fallback;
@@ -24,7 +24,7 @@ const store = {
   },
   set(key, value) {
     try {
-      localStorage.setItem("math-kids." + key, JSON.stringify(value));
+      localStorage.setItem("be-mathr." + key, JSON.stringify(value));
     } catch {
       return;
     }
@@ -681,7 +681,7 @@ async function handleShare() {
 function readStoredTheme() {
   let raw = null;
   try {
-    raw = localStorage.getItem("math-kids.theme");
+    raw = localStorage.getItem("be-mathr.theme");
   } catch {
     raw = null;
   }
@@ -1007,6 +1007,10 @@ async function boot() {
   }
   syncTimerLength();
   const available = ["en", "id"];
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  if (available.includes(requested)) {
+    state.lang = requested;
+  }
   if (!available.includes(state.lang)) {
     state.lang = "id";
   }
