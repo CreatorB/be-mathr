@@ -5,13 +5,13 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
 usage() {
-  printf 'Usage: bash scripts/deploy.sh [--env <production|staging>] [--dry-run]\n'
+  printf 'Usage: bash scripts/deploy.sh [--env <production|preview>] [--dry-run]\n'
   printf '\n'
   printf 'Prints the deployment plan of the Be Mathr static site. The script only\n'
   printf 'prints the plan: it changes no file and makes no network call.\n'
   printf '\n'
   printf 'Options:\n'
-  printf '  --env <name>  environment to plan, production (default) or staging\n'
+  printf '  --env <name>  target to plan, production (default) or preview\n'
   printf '  --dry-run     print the plan only, the default and only mode\n'
   printf '  -h, --help    show this help\n'
 }
@@ -49,10 +49,10 @@ while [ "$#" -gt 0 ]; do
 done
 
 case "$env_name" in
-  production|staging) ;;
+  production|preview) ;;
   *)
     printf 'unknown environment: %s\n' "$env_name" >&2
-    printf 'known environments: production, staging\n' >&2
+    printf 'known environments: production, preview\n' >&2
     exit 2
     ;;
 esac
@@ -78,6 +78,8 @@ if [ "$env_name" = "production" ]; then
   printf '\n== notes ==\n'
   printf '%s\n' 'service worker: bump CACHE_VERSION in site/sw.js when a core asset changes'
   printf '%s\n' 'cache purge   : none, this target has no purge step'
+  printf '%s\n' 'environments  : one public target only, so there is no staging server'
+  printf '%s\n' 'gate          : local preview plus the test job of the pull request'
 else
   printf 'source       : working tree of branch main\n'
   printf 'target       : local preview, nothing is published\n'

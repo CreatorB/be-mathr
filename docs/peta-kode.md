@@ -8,7 +8,7 @@ Manual guide to the repository: enough to continue the work without an agent.
 node --test             # run all tests
 node scripts/serve.js   # local server, http://127.0.0.1:8123/
 bash scripts/deploy.sh --dry-run
-bash scripts/deploy.sh --env staging --dry-run
+bash scripts/deploy.sh --env preview --dry-run
 gh run list --repo CreatorB/be-mathr --limit 3
 ```
 
