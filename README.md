@@ -64,6 +64,9 @@ question.
 | `site/icons/` | App icons in PNG |
 | `tests/` | Tests for the question generator, the share link, and the PWA files |
 | `scripts/serve.js` | Small local server for development |
+| `scripts/deploy.sh` | Deployment plan for `production` and `staging`, prints the steps only |
+| `docs/peta-kode.md` | Code map: structure, data flow, how to add a feature |
+| `docs/runbooks/deploy.md` | Manual deployment steps |
 
 ## Running it locally
 
