@@ -48,13 +48,23 @@ test("urutan putar mode tema system lalu light lalu dark", async () => {
     .map((item) => item.trim().replace(/^"|"$/g, ""));
   assert.deepEqual(list, ["system", "light", "dark"]);
   assert.match(source, /themeModes\[\(themeModes\.indexOf\(state\.theme\) \+ 1\) % themeModes\.length\]/);
-  const rotated = [];
-  let index = list.indexOf("system");
-  for (let step = 0; step < 4; step += 1) {
-    rotated.push(list[index]);
-    index = (index + 1) % list.length;
-  }
-  assert.deepEqual(rotated, ["system", "light", "dark", "system"]);
+  assert.match(source, /elements\.themeButton\.addEventListener\("click"/);
+  assert.match(source, /applyTheme\(next\)/);
+});
+
+test("tema tersimpan dibaca sebelum listener skema warna dipasang", async () => {
+  const source = await readSite("js/app.js");
+  const boot = source.match(/async function boot\(\) \{([\s\S]*?)\n\}/);
+  assert.ok(boot, "fungsi boot tidak ditemukan di app.js");
+  const body = boot[1];
+  const seed = body.indexOf("state.theme = readStoredTheme();");
+  const bind = body.indexOf("bind();");
+  const apply = body.indexOf("applyTheme(state.theme);");
+  assert.ok(seed !== -1, "state.theme belum diisi dari penyimpanan");
+  assert.ok(bind !== -1 && apply !== -1, "applyTheme tidak dipanggil di boot");
+  assert.ok(seed < bind, "tema harus dibaca sebelum bind() memasang listener");
+  assert.ok(seed < apply, "tema harus diterapkan sebelum boot selesai");
+  assert.ok(!/await loadLanguage\(state\.lang\);[\s\S]*applyTheme/.test(body), "tema tidak boleh bergantung pada gagalnya unduhan i18n");
 });
 
 test("kode lama pemilih tema sudah dibuang", async () => {
