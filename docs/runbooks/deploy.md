@@ -1,28 +1,29 @@
-# Runbook: deploy Be Mathr ke GitHub Pages
+# Runbook: deploying Be Mathr to GitHub Pages
 
-Halaman statis. Sumber di repo `CreatorB/be-mathr` branch `main`, tujuan di repo
-organisasi `creatorbe/games` branch `gh-pages` folder `be-mathr/`. Alamat:
-`https://creatorbe.github.io/games/be-mathr/`, hub di `https://creatorbe.github.io/games/`.
+Static site. Source in the repo `CreatorB/be-mathr` branch `main`, target the
+organisation repo `creatorbe/games` branch `gh-pages` folder `be-mathr/`. Address:
+`https://creatorbe.github.io/games/be-mathr/`, hub at `https://creatorbe.github.io/games/`.
 
-## Cara biasa (workflow otomatis)
+## Normal way (automatic workflow)
 
-Setiap push ke `main` menjalankan `.github/workflows/pages.yml`:
+Every push to `main` runs `.github/workflows/pages.yml`:
 
-1. Job `test` menjalankan `node --test`. Job publish hanya jalan kalau tes hijau.
-2. Job `publish` mengkloning `creatorbe/games` branch `gh-pages` lewat kunci deploy,
-   menyalin `site/` ke `be-mathr/`, lalu mendorong dengan identitas bot.
+1. The `test` job runs `node --test`. The publish job only runs if the tests are green.
+2. The `publish` job clones `creatorbe/games` branch `gh-pages` with the deploy key,
+   copies `site/` into `be-mathr/`, then pushes with the bot identity.
 
-Cek hasil:
+Check the result:
 
 ```bash
 gh run list --repo CreatorB/be-mathr --limit 3
 curl -s -o /dev/null -w '%{http_code}\n' https://creatorbe.github.io/games/be-mathr/
 ```
 
-## Cara manual (kalau workflow gagal)
+## Manual way (if the workflow fails)
 
-Butuh kunci privat deploy (`work/secrets/pages_deploy_be_mathr` di workspace creatorbe) dan
-known_hosts GitHub:
+Needs the deploy private key (the shared deploy key of `creatorbe/games`, kept as
+`work/secrets/pages_deploy_be_mathr` in the creatorbe workspace) and the GitHub
+known_hosts:
 
 ```bash
 install -m 700 -d ~/.ssh
@@ -39,8 +40,9 @@ git -c user.name="CreatorB" -c user.email="creatorb45@gmail.com" commit -m "Publ
 git push origin gh-pages
 ```
 
-## Jebakan
+## Pitfalls
 
-- Halaman baru butuh sekitar 10 detik setelah push sebelum status 200 terlihat.
-- `creatorbe/games` branch `gh-pages` punya `index.html` hub di root; jangan dihapus.
-- Kunci privat deploy tidak boleh masuk repo; salinannya ada di `work/secrets/`.
+- A new page needs about 10 seconds after the push before the status shows 200.
+- The `creatorbe/games` branch `gh-pages` has an `index.html` hub at the root; do not
+  delete it.
+- The deploy private key must not go into the repo; the copy lives in `work/secrets/`.

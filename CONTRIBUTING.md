@@ -12,7 +12,8 @@ npm test
 The tests cover the question generator: exact division, no negative subtraction, no zero
 divisor, the number of questions, shuffling, and the answer options. They also cover the
 share link: settings survive a round trip, broken parameters fall back to the defaults,
-and missing parameters use the defaults.
+and missing parameters use the defaults. The last two files check the PWA files (the
+manifest, the icons, the service worker, and the i18n keys) and the theme button.
 
 ## Run it locally
 

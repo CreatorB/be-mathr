@@ -68,7 +68,7 @@ question.
 ## Running it locally
 
 ```bash
-npm test          # run the generator tests
+npm test          # run all tests
 npm run serve     # http://127.0.0.1:8123/
 ```
 
